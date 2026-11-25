@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Enclavemark website
 
-## Getting Started
+Public website for Enclavemark (enclavemark.in), built from the *Website Requirements Brief v1.1*. It covers every **Must** item in the brief, in English, Hindi, Assamese and Bengali.
 
-First, run the development server:
+Built with Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS 4 and TypeScript. The dark theme and colours follow the mobile app.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start   # production
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Copy `.env.example` to `.env.local` to configure contact details, store links, analytics and lead delivery. The site runs without any of it.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What's included
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Brief item | Where |
+| --- | --- |
+| Home (hero, problem strip, 4 modules, role tabs, steps, pilot banner, Services, Advertise band, screenshot carousel, FAQ + CTA) | `src/app/[locale]/page.tsx` |
+| Features, Who It's For, How It Works, Pricing & Free Pilot, Book a Demo / Contact, About, Services, Partner With Us, Advertise With Us, Download App, Support | `src/app/[locale]/*/page.tsx` |
+| Legal: Privacy, Terms, Refund & Cancellation, Data Deletion, Partner Terms, Advertising Policy | `src/content/legal.ts` |
+| Lead forms: demo, quote, contact, partner, advertiser (validation, success message) | `src/components/forms/*`, `src/lib/leads/spec.ts` |
+| Lead storage (Google Sheet, separate Customer / Partner / Advertiser tabs) + instant email to enclavemark@gmail.com + thank-you reply | `src/app/api/leads/route.ts`, `src/lib/leads/server.ts`, `docs/google-sheets-setup.md` |
+| Spam protection: honeypot, timing check, rate limit (5 per 10 min per IP), optional Cloudflare Turnstile | same |
+| WhatsApp click-to-chat on every page | `src/components/layout/WhatsAppButton.tsx` |
+| Store badges (hidden until the listing URL is set), QR code, smart `/get-app` link | `src/components/StoreBadges.tsx`, `src/app/get-app/route.ts` |
+| Language switch (EN / HI / AS / BN), remembered by cookie | `src/i18n/*`, `src/proxy.ts` |
+| GA4 + Meta Pixel after cookie consent; events per form type, WhatsApp clicks and store badge clicks | `src/lib/analytics.ts`, `src/components/layout/Analytics.tsx` |
+| SEO: titles, descriptions, canonical + hreflang, Open Graph image, sitemap.xml, robots.txt, Organization schema | `src/i18n/index.ts`, `src/app/sitemap.ts`, `src/app/robots.ts` |
+| Advertiser media kit (PDF) | `public/media-kit/`, source `scripts/media-kit.html` |
+| Security headers (HSTS, nosniff, frame options) | `next.config.ts` |
 
-## Learn More
+## Editing content
 
-To learn more about Next.js, take a look at the following resources:
+- **All page copy** is in `src/i18n/dictionaries/{en,hi,as,bn}.ts`. English is the source; TypeScript fails the build if another language misses or adds a key.
+- **Business details, emails, phone, store links**: `src/lib/site.ts` (mostly via env vars).
+- **Team profiles**: `src/content/team.ts` (photos in `public/team/`).
+- **Legal pages**: `src/content/legal.ts` (English only, by design).
+- **App screenshots**: put new phone captures in the folder above `website/`, update `scripts/prepare-screens.mjs`, then run `node scripts/prepare-screens.mjs ..`. It crops the status bar, masks personal data and writes WebP.
+- **Open Graph image / media kit PDF**: edit `scripts/og-image.html` / `scripts/media-kit.html`, then `node scripts/render-assets.mjs` (needs Chrome or Edge).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Before launch: still needed from the team
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Native-speaker review** of Hindi, Assamese and Bengali (`src/i18n/dictionaries`). These are first drafts, as the brief requires review.
+2. **Legal review** of `src/content/legal.ts`. Confirm the refund windows, retention periods and fees it states.
+3. **Official logo** (the current mark is a placeholder in `src/components/icons.tsx` and `src/app/icon.svg`).
+4. **WhatsApp number, phone, legal name and address**: env vars in `.env.example`.
+5. **Play Store / App Store URLs**: badges and the QR redirect switch on automatically.
+6. **Lead delivery**: Google Sheet webhook (`docs/google-sheets-setup.md`) and a Resend API key with a verified `enclavemark.in` sender (SPF/DKIM/DMARC).
+7. **GA4 and Meta Pixel IDs**.
+8. **Screenshots with demo data**: the current ones show team test accounts. Also add a guard-app screen (Who It's For → Guards uses the parking screen for now).
+9. **Team photos and bios**, and real audience numbers for the media kit when available.
 
-## Deploy on Vercel
+## Hosting notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy to Vercel (or any Node host) under the company's account. On serverless hosting, leads need `LEADS_WEBHOOK_URL`: the local `.data/` fallback only works on a writable server. The rate limiter is in-memory per instance, so enable Turnstile for stronger spam protection.

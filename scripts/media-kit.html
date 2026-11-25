@@ -1,0 +1,112 @@
+<!doctype html>
+<!--
+  Source for public/media-kit/enclavemark-media-kit.pdf. Re-render with: node scripts/render-assets.mjs
+  Add verified audience numbers here once they are real (brief: do not show numbers that are not real).
+-->
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Enclavemark Media Kit</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Segoe UI", Inter, Arial, sans-serif; color: #0b1a2b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 18mm 18mm; position: relative; overflow: hidden; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .dark { background: #0b1016; color: #f2f5f9;
+    background-image: radial-gradient(70% 50% at 90% 0%, rgba(139,189,229,0.30) 0%, rgba(139,189,229,0) 70%); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand svg { width: 44px; height: 44px; }
+  .brand span { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .eyebrow { color: #8bbde5; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 11pt; }
+  h1 { font-size: 44pt; line-height: 1.05; letter-spacing: -0.03em; margin-top: 10mm; }
+  h2 { font-size: 18pt; margin-bottom: 4mm; letter-spacing: -0.01em; }
+  p { font-size: 11pt; line-height: 1.55; }
+  .muted { color: #9aa6b8; }
+  .muted-dark { color: #44546a; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .card { border-radius: 5mm; padding: 6mm; }
+  .card-dark { background: #141b25; border: 1px solid #222b37; }
+  .card-light { background: #eef5fb; border: 1px solid #d6e6f3; }
+  .card h3 { font-size: 12.5pt; margin-bottom: 1.5mm; }
+  .card p { font-size: 10pt; }
+  .pill { display: inline-block; padding: 2.5mm 5mm; border-radius: 99px; background: #0f2a1c; color: #4ade80; font-weight: 700; font-size: 10.5pt; border: 1px solid rgba(74,222,128,0.35); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+  .num { display: inline-flex; width: 8mm; height: 8mm; border-radius: 50%; align-items: center; justify-content: center; background: #122b41; color: #8bbde5; font-weight: 800; font-size: 10pt; margin-bottom: 2mm; }
+  .promise { background: #0f2a1c; color: #eafff1; border-radius: 5mm; padding: 6mm; }
+  .promise strong { color: #4ade80; }
+  .footer { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 9pt; }
+  ul { padding-left: 5mm; } li { font-size: 10.5pt; line-height: 1.6; }
+  .phone { position: absolute; right: 16mm; bottom: 34mm; width: 62mm; border-radius: 9mm; border: 1px solid #2e3947; background: #05080c; padding: 2mm; transform: rotate(5deg); }
+  .phone img { width: 100%; display: block; border-radius: 7mm; }
+</style>
+</head>
+<body>
+  <!-- Page 1: cover + audience -->
+  <section class="page dark">
+    <div class="brand">
+      <svg viewBox="0 0 40 40"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc8ea"/><stop offset="1" stop-color="#7cb2dd"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#g)"/><path d="M9.5 18 20 10l10.5 8" fill="none" stroke="#0b1a2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 21.5v8.5M14.5 21.5h11M14.5 25.75h8.5M14.5 30h11" fill="none" stroke="#0b1a2b" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>Enclavemark</span>
+    </div>
+    <p class="eyebrow" style="margin-top:22mm">Media kit · Advertise with us</p>
+    <h1>Reach families<br/>where they live.</h1>
+    <p class="muted" style="margin-top:6mm; max-width:105mm; font-size:12.5pt">
+      Enclavemark is the society management app residents open for everyday tasks: approving visitors,
+      paying maintenance, reading notices and finding trusted services. Your brand appears right there,
+      inside the home.
+    </p>
+    <p class="pill" style="margin-top:8mm">Relevant, society-friendly promotions only</p>
+
+    <div class="phone"><img src="../public/screens/home.webp" alt="" /></div>
+
+    <div style="position:absolute; left:18mm; bottom:34mm; width:100mm">
+      <p class="eyebrow" style="margin-bottom:4mm">Who you reach</p>
+      <div class="grid">
+        <div class="card card-dark"><h3>Homes</h3><p class="muted">Families living in managed housing societies.</p></div>
+        <div class="card card-dark"><h3>Societies</h3><p class="muted">Gated communities and apartment complexes run on Enclavemark.</p></div>
+        <div class="card card-dark"><h3>Cities</h3><p class="muted">Society-level or city-level reach as we grow.</p></div>
+        <div class="card card-dark"><h3>Everyday use</h3><p class="muted">Residents open the app for the gate, payments and notices.</p></div>
+      </div>
+      <p class="muted" style="margin-top:3mm; font-size:9pt">Verified audience numbers are shared with your campaign proposal.</p>
+    </div>
+    <div class="footer muted"><span>Managed Residential Excellence</span><span>enclavemark.in</span></div>
+  </section>
+
+  <!-- Page 2: formats, process, promise, contact -->
+  <section class="page">
+    <p class="eyebrow" style="color:#1f6fb2">Ad formats</p>
+    <h2 style="margin-top:2mm">Formats that fit naturally into society life</h2>
+    <div class="grid" style="margin-top:4mm">
+      <div class="card card-light"><h3>Sponsored listing in Services</h3><p class="muted-dark">Appear first when residents look for tutors, bakers, repair people and other services like yours.</p></div>
+      <div class="card card-light"><h3>In-app banners</h3><p class="muted-dark">Banner placements on busy screens inside the app.</p></div>
+      <div class="card card-light"><h3>Sponsored notice-board posts</h3><p class="muted-dark">A clearly marked post on the society notice board, read by residents.</p></div>
+      <div class="card card-light"><h3>Society or city targeting</h3><p class="muted-dark">Choose specific societies near your business, or reach a whole city.</p></div>
+    </div>
+    <p class="muted-dark" style="margin-top:3mm; font-size:9.5pt">Formats and availability are confirmed when you enquire. Packages are tailored to your goals and budget.</p>
+
+    <p class="eyebrow" style="color:#1f6fb2; margin-top:7mm">How it works</p>
+    <div class="steps" style="margin-top:4mm">
+      <div><span class="num">1</span><h3 style="font-size:12pt">Enquire</h3><p class="muted-dark" style="font-size:10pt">Tell us about your brand and goals.</p></div>
+      <div><span class="num">2</span><h3 style="font-size:12pt">Plan</h3><p class="muted-dark" style="font-size:10pt">We suggest formats, societies and a package.</p></div>
+      <div><span class="num">3</span><h3 style="font-size:12pt">Review</h3><p class="muted-dark" style="font-size:10pt">Every ad is checked against our Advertising Policy.</p></div>
+      <div><span class="num">4</span><h3 style="font-size:12pt">Go live</h3><p class="muted-dark" style="font-size:10pt">Your campaign runs and we share aggregated results.</p></div>
+    </div>
+
+    <div class="promise" style="margin-top:7mm">
+      <h2 style="color:#fff">Our promise to residents and brands</h2>
+      <ul>
+        <li><strong>Residents’ personal data is never sold to advertisers.</strong> Reports contain aggregated numbers only.</li>
+        <li>Every ad is reviewed. Nothing misleading or unsafe is allowed.</li>
+        <li>Ads are clearly labelled, so residents trust what they see, and your brand benefits from that trust.</li>
+      </ul>
+      <p style="margin-top:3mm; font-size:9.5pt">Full policy: enclavemark.in/en/advertising-policy</p>
+    </div>
+
+    <p class="eyebrow" style="color:#1f6fb2; margin-top:7mm">Let’s talk</p>
+    <h2 style="margin-top:2mm">Plan your campaign with us</h2>
+    <p class="muted-dark">Fill in the enquiry form at <strong>enclavemark.in/en/advertise-with-us</strong> or write to <strong>enclavemark@gmail.com</strong>. Instagram: <strong>@enclavemarkindia</strong></p>
+
+    <div class="footer muted-dark"><span>Enclavemark · Managed Residential Excellence</span><span>enclavemark.in</span></div>
+  </section>
+</body>
+</html>

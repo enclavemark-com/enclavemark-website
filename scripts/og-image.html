@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Source for public/og-image.png (1200x630). Re-render with scripts/render-assets.mjs -->
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", Inter, Arial, sans-serif;
+    background: #0b1016;
+    background-image:
+      radial-gradient(60% 70% at 85% 10%, rgba(139,189,229,0.28) 0%, rgba(139,189,229,0) 70%),
+      radial-gradient(40% 50% at 0% 100%, rgba(74,222,128,0.10) 0%, rgba(74,222,128,0) 70%);
+    color: #f2f5f9;
+    display: flex; align-items: center; padding: 0 80px; gap: 40px;
+  }
+  .left { flex: 1; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand svg { width: 64px; height: 64px; }
+  .brand span { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; }
+  .tagline { margin-top: 34px; color: #8bbde5; font-size: 22px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  h1 { margin-top: 14px; font-size: 68px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; }
+  .pill { margin-top: 34px; display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px; background: #0f2a1c; color: #4ade80; font-size: 24px; font-weight: 700; border: 1px solid rgba(74,222,128,0.3); }
+  .phone { width: 300px; border-radius: 44px; border: 2px solid #2e3947; background: #05080c; padding: 10px; transform: rotate(4deg) translateY(40px); box-shadow: 0 40px 80px -20px rgba(0,0,0,0.8); }
+  .phone img { display: block; width: 100%; border-radius: 34px; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="brand">
+      <svg viewBox="0 0 40 40"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc8ea"/><stop offset="1" stop-color="#7cb2dd"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#g)"/><path d="M9.5 18 20 10l10.5 8" fill="none" stroke="#0b1a2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 21.5v8.5M14.5 21.5h11M14.5 25.75h8.5M14.5 30h11" fill="none" stroke="#0b1a2b" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>Enclavemark</span>
+    </div>
+    <p class="tagline">Managed Residential Excellence</p>
+    <h1>Society management,<br />made easy.</h1>
+    <p class="pill">✦ First month free for new societies</p>
+  </div>
+  <div class="phone"><img src="../public/screens/home.webp" alt="" /></div>
+</body>
+</html>
