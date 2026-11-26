@@ -72,6 +72,8 @@ const assamese: Dictionary = {
     menu: "মেনু",
     close: "বন্ধ কৰক",
     language: "ভাষা",
+    lightMode: "লাইট ম’ড",
+    darkMode: "ডাৰ্ক ম’ড",
     skipToContent: "মূল বিষয়বস্তুলৈ যাওক",
     legalEnglishOnly: "এই পৃষ্ঠাটো ইংৰাজীত উপলব্ধ।",
     lastUpdated: "শেষ আপডেট",
@@ -267,6 +269,9 @@ const assamese: Dictionary = {
       floatGuest: "আলহীক অনুমতি দিয়া হ’ল",
       floatPaid: "মেইণ্টেনেন্স পৰিশোধ হ’ল",
       floatResolved: "অভিযোগৰ সমাধান হ’ল",
+      floatBooked: "ক্লাবহাউচ বুক হ’ল",
+      pause: "এনিমেচন ৰখাওক",
+      play: "এনিমেচন চলাওক",
       phoneAlt: "Enclavemark এপৰ হোম স্ক্ৰীণ, য’ত বকেয়াৰ স্থিতি, কুইক একচন আৰু জাননী দেখা গৈছে",
     },
     problem: {

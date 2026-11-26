@@ -72,6 +72,8 @@ const hi: Dictionary = {
     menu: "मेन्यू",
     close: "बंद करें",
     language: "भाषा",
+    lightMode: "लाइट मोड",
+    darkMode: "डार्क मोड",
     skipToContent: "मुख्य सामग्री पर जाएँ",
     legalEnglishOnly: "यह पेज अंग्रेज़ी में उपलब्ध है।",
     lastUpdated: "पिछला अपडेट",
@@ -267,6 +269,9 @@ const hi: Dictionary = {
       floatGuest: "मेहमान को मंज़ूरी मिली",
       floatPaid: "मेंटेनेंस का भुगतान हुआ",
       floatResolved: "शिकायत हल हुई",
+      floatBooked: "क्लबहाउस बुक हुआ",
+      pause: "एनिमेशन रोकें",
+      play: "एनिमेशन चलाएँ",
       phoneAlt: "Enclavemark ऐप की होम स्क्रीन, जिसमें बकाया स्थिति, क्विक एक्शन और नोटिस दिखते हैं",
     },
     problem: {

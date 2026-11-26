@@ -117,7 +117,7 @@ export function CheckboxField({
       <label htmlFor={`${formId}-${name}`} className="flex cursor-pointer items-start gap-3 text-sm text-fg/90">
         <input
           type="checkbox"
-          className="mt-0.5 size-5 shrink-0 cursor-pointer rounded-md accent-[#8bbde5]"
+          className="mt-0.5 size-5 shrink-0 cursor-pointer rounded-md accent-brand"
           {...a11y(formId, name, error)}
           {...input}
         />

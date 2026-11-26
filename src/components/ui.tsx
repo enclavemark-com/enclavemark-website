@@ -122,17 +122,21 @@ export function PhoneFrame({
   preload = false,
   sizes = "(min-width: 1024px) 300px, (min-width: 640px) 40vw, 70vw",
   className,
+  children,
 }: {
-  src: string;
-  alt: string;
+  src?: string;
+  alt?: string;
+  /** Replaces the single screenshot, e.g. an animated stack of screens */
+  children?: ReactNode;
   preload?: boolean;
   sizes?: string;
   className?: string;
 }) {
   return (
     <div
+      // theme-dark: app screenshots are dark, so the frame stays dark in light mode too
       className={cn(
-        "relative rounded-[2.5rem] border border-line-2 bg-[#05080c] p-2 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]",
+        "theme-dark relative rounded-[2.5rem] border border-line-2 bg-[#05080c] p-2 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]",
         className,
       )}
     >
@@ -146,7 +150,8 @@ export function PhoneFrame({
           </span>
         </div>
         <div className="relative aspect-[720/1496]">
-          <Image src={src} alt={alt} fill sizes={sizes} preload={preload} className="object-cover object-top" />
+          {children ??
+            (src ? <Image src={src} alt={alt ?? ""} fill sizes={sizes} preload={preload} className="object-cover object-top" /> : null)}
         </div>
       </div>
     </div>

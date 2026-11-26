@@ -72,6 +72,8 @@ const bn: Dictionary = {
     menu: "মেনু",
     close: "বন্ধ করুন",
     language: "ভাষা",
+    lightMode: "লাইট মোড",
+    darkMode: "ডার্ক মোড",
     skipToContent: "মূল বিষয়বস্তুতে যান",
     legalEnglishOnly: "এই পেজটি ইংরেজিতে পাওয়া যায়।",
     lastUpdated: "শেষ আপডেট",
@@ -267,6 +269,9 @@ const bn: Dictionary = {
       floatGuest: "অতিথির অনুমতি দেওয়া হয়েছে",
       floatPaid: "মেইনটেন্যান্স পেমেন্ট হয়েছে",
       floatResolved: "অভিযোগের সমাধান হয়েছে",
+      floatBooked: "ক্লাবহাউস বুক হয়েছে",
+      pause: "অ্যানিমেশন থামান",
+      play: "অ্যানিমেশন চালান",
       phoneAlt: "Enclavemark অ্যাপের হোম স্ক্রিন, যেখানে বকেয়ার অবস্থা, কুইক অ্যাকশন আর নোটিস দেখা যাচ্ছে",
     },
     problem: {

@@ -13,13 +13,12 @@ import {
   Sparkles,
   Store,
   Target,
-  Wrench,
-  UserCheck,
 } from "lucide-react";
 import { getT, pageMetadata } from "@/i18n";
-import { site, whatsappLink } from "@/lib/site";
+import { whatsappLink } from "@/lib/site";
 import { ButtonLink, Faq, IconWell, PhoneFrame, SectionHeading, Steps } from "@/components/ui";
 import { appScreens, moduleVisuals, roleScreens, serviceIcons, type ServiceKey } from "@/components/visuals";
+import { Hero } from "@/components/home/Hero";
 import { RoleTabs } from "@/components/home/RoleTabs";
 import { ScreenCarousel } from "@/components/home/ScreenCarousel";
 import { WhatsAppLink } from "@/components/layout/WhatsAppButton";
@@ -40,49 +39,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      {/* 1. Hero */}
-      <section className="glow relative overflow-hidden">
-        <div className="container-x grid items-center gap-14 py-14 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:py-24">
-          <div>
-            <Link
-              href={p("/pricing")}
-              className="inline-flex items-center gap-2 rounded-full border border-success/25 bg-success-deep px-3.5 py-1.5 text-sm font-semibold text-success transition-colors hover:border-success/50"
-            >
-              <Sparkles className="size-4" aria-hidden="true" />
-              {h.hero.chip}
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-            <p className="eyebrow mt-7 flex !tracking-[0.14em]">{site.tagline}</p>
-            <h1 className="mt-3 text-[2.6rem] font-extrabold leading-[1.08] sm:text-6xl lg:text-[4.25rem]">{h.hero.title}</h1>
-            <p className="mt-6 max-w-xl text-lg text-muted sm:text-xl">{h.hero.subtitle}</p>
-            <div className="mt-9 flex flex-col gap-3 xs:flex-row xs:flex-wrap">
-              <ButtonLink href={p("/contact")} className="px-7">
-                {t.common.bookDemo}
-                <ArrowRight className="size-4.5" aria-hidden="true" />
-              </ButtonLink>
-              <ButtonLink href={p("/pricing#get-started")} variant="secondary" className="px-7">
-                {t.common.startPilot}
-              </ButtonLink>
-            </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-              {h.hero.points.map((point) => (
-                <li key={point} className="flex items-center gap-2">
-                  <CircleCheck className="size-4.5 text-success" aria-hidden="true" />
-                  {point}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="relative mx-auto w-full max-w-[290px] sm:max-w-[310px]">
-            <div className="absolute -inset-10 -z-10 rounded-full bg-brand/10 blur-3xl" aria-hidden="true" />
-            <PhoneFrame src="/screens/home.webp" alt={h.hero.phoneAlt} preload sizes="(min-width: 640px) 310px, 290px" />
-            <FloatingChip className="-left-16 top-24" tone="success" icon={UserCheck} label={h.hero.floatGuest} />
-            <FloatingChip className="-right-14 top-[46%]" tone="brand" icon={Banknote} label={h.hero.floatPaid} />
-            <FloatingChip className="-left-12 bottom-20" tone="violet" icon={Wrench} label={h.hero.floatResolved} />
-          </div>
-        </div>
-      </section>
+      {/* 1. Hero (animated) */}
+      <Hero locale={locale} t={t} />
 
       {/* 2. Problem strip */}
       <section className="border-y border-line bg-bg-2">
@@ -218,7 +176,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* 8. Advertise With Us band */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand-deep via-[#0e2033] to-bg">
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-deep via-brand-deeper to-bg">
         <div className="absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(139,189,229,0.25)_1px,transparent_1px)] [background-size:22px_22px]" aria-hidden="true" />
         <div className="container-x relative grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-2">
           <div>
@@ -290,27 +248,5 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
     </>
-  );
-}
-
-function FloatingChip({
-  className,
-  tone,
-  icon,
-  label,
-}: {
-  className: string;
-  tone: "success" | "brand" | "violet";
-  icon: typeof Banknote;
-  label: string;
-}) {
-  return (
-    <div
-      className={`absolute hidden items-center gap-3 rounded-2xl border border-line-2 bg-surface/95 py-2.5 pl-2.5 pr-4 shadow-2xl shadow-black/50 backdrop-blur sm:flex ${className}`}
-      aria-hidden="true"
-    >
-      <IconWell icon={icon} tone={tone} size="sm" />
-      <span className="whitespace-nowrap text-sm font-semibold">{label}</span>
-    </div>
   );
 }

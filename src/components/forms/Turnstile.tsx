@@ -26,7 +26,7 @@ export function Turnstile() {
     let widgetId: string | undefined;
     const render = () => {
       if (window.turnstile && ref.current && !widgetId) {
-        widgetId = window.turnstile.render(ref.current, { sitekey: SITE_KEY, theme: "dark", size: "flexible" });
+        widgetId = window.turnstile.render(ref.current, { sitekey: SITE_KEY, theme: document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark", size: "flexible" });
       }
     };
     if (window.turnstile) {
