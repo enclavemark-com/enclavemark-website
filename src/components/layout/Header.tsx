@@ -44,10 +44,10 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
     // The blur lives on a ::before layer: backdrop-filter on the header itself would trap the
     // fixed mobile menu inside the header bar.
     <header className="sticky top-0 z-50 border-b border-line/70 before:absolute before:inset-0 before:-z-10 before:bg-bg/85 before:backdrop-blur-xl supports-[backdrop-filter]:before:bg-bg/70">
-      <div className="container-x flex h-16 items-center gap-2 sm:gap-3 lg:h-[4.5rem]">
+      <div className="flex h-16 w-full items-center gap-2 px-3 sm:gap-3 sm:px-4 lg:h-[4.5rem]">
         <Logo locale={locale} className="shrink-0 rounded-xl" />
 
-        <nav aria-label="Main" className="ml-4 hidden items-center gap-0.5 xl:flex">
+        <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-0.5 xl:flex 2xl:gap-3">
           {/* Product dropdown: opens on hover and on keyboard focus */}
           <div className="group relative">
             <button
