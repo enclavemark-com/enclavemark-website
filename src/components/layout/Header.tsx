@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config";
 import { site } from "@/lib/site";
 import { LogoMark } from "@/components/icons";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { ThemeToggle } from "./ThemeToggle";
 import { MobileMenu, NavLink } from "./MobileMenu";
 
 export function Logo({ locale, className }: { locale: Locale; className?: string }) {
@@ -12,7 +13,7 @@ export function Logo({ locale, className }: { locale: Locale; className?: string
     <Link href={`/${locale}`} className={className} aria-label={`${site.name}, home`}>
       <span className="flex items-center gap-2.5">
         <LogoMark className="size-9 shrink-0" />
-        <span className="font-display text-xl font-bold tracking-tight text-fg">{site.name}</span>
+        <span className="font-display text-xl font-bold tracking-tight text-fg max-xs:text-lg">{site.name}</span>
       </span>
     </Link>
   );
@@ -32,6 +33,7 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
     { href: p("/partner-with-us"), label: t.nav.partner },
     { href: p("/advertise-with-us"), label: t.nav.advertise },
   ];
+  const themeLabels = { toLight: t.common.lightMode, toDark: t.common.darkMode };
   const company = [
     { href: p("/about"), label: t.nav.about },
     { href: p("/contact"), label: t.nav.contact },
@@ -39,11 +41,13 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/70 bg-bg/85 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/70">
-      <div className="container-x flex h-16 items-center gap-3 lg:h-[4.5rem]">
+    // The blur lives on a ::before layer: backdrop-filter on the header itself would trap the
+    // fixed mobile menu inside the header bar.
+    <header className="sticky top-0 z-50 border-b border-line/70 before:absolute before:inset-0 before:-z-10 before:bg-bg/85 before:backdrop-blur-xl supports-[backdrop-filter]:before:bg-bg/70">
+      <div className="flex h-16 w-full items-center gap-2 px-3 sm:gap-3 sm:px-4 lg:h-[4.5rem]">
         <Logo locale={locale} className="shrink-0 rounded-xl" />
 
-        <nav aria-label="Main" className="ml-4 hidden items-center gap-0.5 xl:flex">
+        <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-0.5 xl:flex 2xl:gap-3">
           {/* Product dropdown: opens on hover and on keyboard focus */}
           <div className="group relative">
             <button
@@ -55,7 +59,7 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
               <ChevronDown className="size-4 text-muted transition-transform group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true" />
             </button>
             <div className="invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-              <ul className="w-60 rounded-2xl border border-line bg-surface p-1.5 shadow-2xl shadow-black/50">
+              <ul className="w-60 rounded-2xl border border-line bg-surface p-1.5 shadow-2xl shadow-shadow">
                 {product.map((item) => (
                   <li key={item.href}>
                     <NavLink {...item} className="block" />
@@ -74,13 +78,17 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
           <div className="hidden sm:block">
             <LanguageSwitcher locale={locale} label={t.common.language} />
           </div>
-          <Link href={p("/contact")} className="btn btn-primary btn-sm whitespace-nowrap">
+          <div className="hidden sm:block">
+            <ThemeToggle labels={themeLabels} />
+          </div>
+          <Link href={p("/contact")} className="btn btn-primary btn-sm whitespace-nowrap max-xs:px-2.5 max-xs:text-[0.8rem]">
             <span className="hidden md:inline">{t.common.bookDemo}</span>
             <span className="md:hidden">{t.common.bookDemoShort}</span>
           </Link>
           <div className="xl:hidden">
             <MobileMenu
               locale={locale}
+              themeLabels={themeLabels}
               labels={{ menu: t.common.menu, close: t.common.close, language: t.common.language }}
               groups={[
                 { title: t.nav.product, items: [...product.slice(0, 3), main[0], product[3]] },

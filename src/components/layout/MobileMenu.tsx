@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
 import { cn } from "@/components/ui";
 import { rememberLocale, useLocalizedPath } from "./LanguageSwitcher";
+import { ThemeToggle } from "./ThemeToggle";
 
 export type NavItem = { href: string; label: string };
 
@@ -32,11 +33,13 @@ export function MobileMenu({
   groups,
   locale,
   labels,
+  themeLabels,
   cta,
 }: {
   groups: { title: string; items: NavItem[] }[];
   locale: Locale;
   labels: { menu: string; close: string; language: string };
+  themeLabels: { toLight: string; toDark: string };
   cta: { demo: NavItem; pilot: NavItem };
 }) {
   const pathname = usePathname();
@@ -76,7 +79,7 @@ export function MobileMenu({
       {open ? (
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-line bg-bg px-5 pb-10 pt-6"
+          className="fixed inset-x-0 bottom-0 top-16 z-40 lg:top-[4.5rem] overflow-y-auto border-t border-line bg-bg px-5 pb-10 pt-6"
         >
           <nav className="grid gap-8 sm:grid-cols-2">
             {groups.map((group) => (
@@ -102,6 +105,11 @@ export function MobileMenu({
               </div>
             ))}
           </nav>
+
+          {/* On wider screens the toggle sits in the header */}
+          <div className="mt-8 sm:hidden">
+            <ThemeToggle labels={themeLabels} showText />
+          </div>
 
           <div className="mt-8">
             <p className="eyebrow mb-3 text-subtle">{labels.language}</p>

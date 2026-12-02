@@ -37,7 +37,7 @@ export function CookieConsent({
     <div
       role="region"
       aria-label="Cookie notice"
-      className="fixed bottom-4 left-4 right-24 z-40 rounded-2xl border border-line bg-surface/95 p-4 shadow-2xl shadow-black/60 backdrop-blur sm:right-auto sm:max-w-md sm:p-5"
+      className="fixed bottom-4 left-4 right-24 z-40 rounded-2xl border border-line bg-surface/95 p-4 shadow-2xl shadow-shadow backdrop-blur sm:right-auto sm:max-w-md sm:p-5"
     >
       <div className="flex gap-3">
         <Cookie className="mt-0.5 hidden size-5 shrink-0 text-brand sm:block" aria-hidden="true" />

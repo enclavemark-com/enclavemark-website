@@ -39,19 +39,8 @@ export function AppleIcon(props: P) {
   );
 }
 
-/** Placeholder brand mark (house roof over an "E"). Replace with the official logo files. */
-export function LogoMark(props: P) {
-  return (
-    <svg viewBox="0 0 40 40" aria-hidden="true" {...props}>
-      <defs>
-        <linearGradient id="em-logo-g" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#9cc8ea" />
-          <stop offset="1" stopColor="#7cb2dd" />
-        </linearGradient>
-      </defs>
-      <rect width="40" height="40" rx="11" fill="url(#em-logo-g)" />
-      <path d="M9.5 18 20 10l10.5 8" fill="none" stroke="#0b1a2b" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M14.5 21.5v8.5M14.5 21.5h11M14.5 25.75h8.5M14.5 30h11" fill="none" stroke="#0b1a2b" strokeWidth="3" strokeLinecap="round" />
-    </svg>
-  );
+/** Brand mark, served from public/logo.png. */
+export function LogoMark({ className }: { className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/logo.png" alt="" width={40} height={40} className={`object-contain ${className ?? ""}`} />;
 }

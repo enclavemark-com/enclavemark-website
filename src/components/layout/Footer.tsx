@@ -54,7 +54,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
     <footer className="border-t border-line bg-bg-2">
       {/* Free pilot call-to-action, repeated on every page */}
       <div className="container-x pt-14">
-        <div className="relative overflow-hidden rounded-[2rem] border border-brand/20 bg-gradient-to-br from-brand-deep via-[#0f2438] to-surface px-6 py-10 sm:px-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
+        <div className="relative overflow-hidden rounded-[2rem] border border-brand/20 bg-gradient-to-br from-brand-deep via-brand-deeper to-surface px-6 py-10 sm:px-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
           <div className="max-w-xl">
             <p className="tag bg-success-deep text-success">
               <Sparkles className="size-3.5" aria-hidden="true" />

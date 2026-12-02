@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, isLocale, LOCALE_COOKIE, type Locale } from "@/i18n/config";
+import { SESSION_COOKIE, verifySession } from "@/lib/portal/auth";
 
 /** Remembered choice (cookie set by the language switcher), then browser language, then English. */
 function preferredLocale(request: NextRequest): Locale {
@@ -18,8 +19,22 @@ function preferredLocale(request: NextRequest): Locale {
   return defaultLocale;
 }
 
-export function proxy(request: NextRequest) {
+/** The internal leads portal: everything under /portal except the login page needs a session. */
+async function guardPortal(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+  if (pathname === "/portal/login") return NextResponse.next();
+  if (await verifySession(request.cookies.get(SESSION_COOKIE)?.value)) return NextResponse.next();
+
+  const url = request.nextUrl.clone();
+  url.pathname = "/portal/login";
+  url.search = pathname === "/portal" && !search ? "" : `?next=${encodeURIComponent(pathname + search)}`;
+  return NextResponse.redirect(url);
+}
+
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  // The portal is not a translated page: keep it out of the language routing
+  if (pathname === "/portal" || pathname.startsWith("/portal/")) return guardPortal(request);
   const first = pathname.split("/")[1];
   if (isLocale(first)) return NextResponse.next();
 

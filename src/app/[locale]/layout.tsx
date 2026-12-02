@@ -9,6 +9,7 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { Analytics } from "@/components/layout/Analytics";
+import { themeScript } from "@/lib/theme";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const jakarta = Plus_Jakarta_Sans({
@@ -39,8 +40,7 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0b1016",
-  colorScheme: "dark",
+  themeColor: "#0b1016", // dark is the default; the theme script updates this for light mode
 };
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
@@ -84,11 +84,17 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html
       lang={localeMeta[locale].htmlLang}
       className={`${inter.variable} ${jakarta.variable} ${devanagari.variable} ${bengali.variable}`}
+      // The theme script sets data-theme before React loads
+      suppressHydrationWarning
     >
+      <head>
+        {/* Applies the saved theme before the first paint, so light mode never flashes dark */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-dvh bg-bg text-fg antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-brand focus:px-4 focus:py-2 focus:text-brand-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-brand focus:px-4 focus:py-2 focus:text-on-brand"
         >
           {t.common.skipToContent}
         </a>

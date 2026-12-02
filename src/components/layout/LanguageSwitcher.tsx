@@ -54,7 +54,7 @@ export function LanguageSwitcher({ locale, label }: { locale: Locale; label: str
         <ChevronDown className={cn("size-4 text-muted transition-transform", open && "rotate-180")} aria-hidden="true" />
       </button>
       {open ? (
-        <ul className="absolute right-0 top-full z-50 mt-2 w-48 overflow-hidden rounded-2xl border border-line bg-surface p-1.5 shadow-2xl shadow-black/50">
+        <ul className="absolute right-0 top-full z-50 mt-2 w-48 overflow-hidden rounded-2xl border border-line bg-surface p-1.5 shadow-2xl shadow-shadow">
           {locales.map((l) => (
             <li key={l}>
               {/* Plain <a>: switching language changes the root layout, so a full load is expected */}

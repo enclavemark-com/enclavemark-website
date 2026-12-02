@@ -21,7 +21,7 @@ export default async function AdvertisePage({ params }: PageProps<"/[locale]/adv
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-line/60 bg-gradient-to-br from-brand-deep via-[#0e2033] to-bg">
+      <section className="relative overflow-hidden border-b border-line/60 bg-gradient-to-br from-brand-deep via-brand-deeper to-bg">
         <div className="absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(139,189,229,0.25)_1px,transparent_1px)] [background-size:22px_22px]" aria-hidden="true" />
         <div className="container-x relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.2fr_0.8fr] lg:py-24">
           <div>
@@ -38,7 +38,7 @@ export default async function AdvertisePage({ params }: PageProps<"/[locale]/adv
           <div className="relative mx-auto w-full max-w-[270px]">
             <PhoneFrame src="/screens/home.webp" alt={t.screenCaptions.home} sizes="270px" preload />
             {/* Illustrative sponsored placement */}
-            <div className="absolute -left-14 top-[58%] hidden w-56 rounded-2xl border border-line-2 bg-surface/95 p-4 shadow-2xl shadow-black/60 backdrop-blur sm:block" aria-hidden="true">
+            <div className="absolute -left-14 top-[58%] hidden w-56 rounded-2xl border border-line-2 bg-surface/95 p-4 shadow-2xl shadow-shadow backdrop-blur sm:block" aria-hidden="true">
               <p className="tag bg-amber-deep text-amber">Ad</p>
               <p className="mt-2 text-sm font-semibold">{ad.formats[2].title}</p>
               <div className="mt-2 h-2 w-4/5 rounded-full bg-line-2" />

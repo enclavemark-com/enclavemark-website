@@ -74,6 +74,8 @@ const en = {
     menu: "Menu",
     close: "Close",
     language: "Language",
+    lightMode: "Light mode",
+    darkMode: "Dark mode",
     skipToContent: "Skip to content",
     legalEnglishOnly: "This page is available in English.",
     lastUpdated: "Last updated",
@@ -273,6 +275,9 @@ const en = {
       floatGuest: "Guest approved",
       floatPaid: "Maintenance paid",
       floatResolved: "Complaint resolved",
+      floatBooked: "Clubhouse booked",
+      pause: "Pause animation",
+      play: "Play animation",
       phoneAlt: "Enclavemark app home screen with dues status, quick actions and notices",
     },
     problem: {

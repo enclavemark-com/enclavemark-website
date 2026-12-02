@@ -13,12 +13,24 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // PGlite (the local development database) ships WASM files and must be loaded by Node, not bundled
+  serverExternalPackages: ["@electric-sql/pglite"],
   images: {
     formats: ["image/avif", "image/webp"],
   },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      {
+        // The internal portal must never be indexed or cached
+        source: "/portal/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          { key: "Cache-Control", value: "no-store" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
       {
         // Screenshots and the media kit rarely change; let browsers and the CDN cache them
         source: "/(screens|media-kit)/:file*",
