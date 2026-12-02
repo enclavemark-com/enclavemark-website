@@ -1,7 +1,6 @@
 import "server-only";
-import { appendFile, mkdir } from "node:fs/promises";
-import path from "node:path";
 import { site } from "@/lib/site";
+import { insertLead } from "@/lib/portal/leads";
 import { leadTag, type LeadTag, type LeadType, type LeadValues } from "./spec";
 
 export type Lead = {
@@ -80,35 +79,19 @@ export async function verifyTurnstile(token: unknown, ip: string): Promise<boole
 /* ------------------------------------------------------------------ */
 
 /**
- * Saves the lead where the team can see it.
- *  1. LEADS_WEBHOOK_URL: a Google Apps Script web app that appends a row to the tab for this
- *     lead's tag (Customer / Partner / Advertiser). See docs/google-sheets-setup.md.
- *  2. Otherwise, when the filesystem is writable (local dev / self-hosting), one JSON line per
- *     lead in .data/leads/<tag>.jsonl.
+ * Saves the lead in the Postgres database that the /portal page reads from (see lib/db.ts).
+ * On Vercel the database comes from Storage and is connected through DATABASE_URL.
  */
 export async function storeLead(lead: Lead): Promise<boolean> {
-  const webhook = process.env.LEADS_WEBHOOK_URL;
-  if (webhook) {
-    const res = await fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ secret: process.env.LEADS_WEBHOOK_SECRET ?? "", sheet: lead.tag, lead: flatten(lead) }),
-      redirect: "follow",
-    });
-    if (!res.ok) throw new Error(`Lead webhook responded ${res.status}`);
-    return true;
-  }
-
-  if (process.env.VERCEL || process.env.LEADS_DISABLE_FILE === "1") return false;
-  const dir = path.join(process.cwd(), ".data", "leads");
-  await mkdir(dir, { recursive: true });
-  await appendFile(path.join(dir, `${lead.tag.toLowerCase()}.jsonl`), JSON.stringify(flatten(lead)) + "\n", "utf8");
+  await insertLead({
+    type: lead.type,
+    tag: lead.tag,
+    intent: lead.intent,
+    locale: lead.locale,
+    page: lead.page,
+    fields: lead.fields,
+  });
   return true;
-}
-
-function flatten(lead: Lead) {
-  const { fields, ...meta } = lead;
-  return { ...meta, ...fields };
 }
 
 /* ------------------------------------------------------------------ */
@@ -171,7 +154,7 @@ export async function notifyTeam(lead: Lead): Promise<boolean> {
         `<tr><td style="padding:6px 12px;color:#555;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:6px 12px">${esc(v === true ? "yes" : v)}</td></tr>`,
     )
     .join("");
-  const html = `<div style="font-family:Arial,sans-serif;font-size:14px"><h2 style="margin:0 0 12px">${esc(LABELS[lead.type])}</h2><table style="border-collapse:collapse">${rows}</table></div>`;
+  const html = `<div style="font-family:Arial,sans-serif;font-size:14px"><h2 style="margin:0 0 12px">${esc(LABELS[lead.type])}</h2><table style="border-collapse:collapse">${rows}</table><p style="margin-top:16px"><a href="${site.url}/portal">Open the leads portal</a></p></div>`;
   return sendEmail({
     to: process.env.LEADS_NOTIFY_EMAIL || "enclavemark@gmail.com",
     subject,

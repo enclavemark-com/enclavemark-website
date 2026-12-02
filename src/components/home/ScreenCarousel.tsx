@@ -17,25 +17,32 @@ export function ScreenCarousel({
   const scroll = (dir: 1 | -1) => {
     const el = track.current;
     if (!el) return;
-    el.scrollBy({ left: dir * Math.max(el.clientWidth * 0.8, 260), behavior: "smooth" });
+    // One full "page" of phones at a time
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+    el.scrollBy({ left: dir * (el.clientWidth + gap), behavior: "smooth" });
   };
 
   return (
-    <div>
+    // Centred container: only whole phones are shown, with equal space on both sides
+    <div className="container-x">
       <ul
         ref={track}
-        className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 pb-4 sm:gap-6 lg:scroll-px-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]"
+        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 sm:gap-6"
       >
         {screens.map((s) => (
-          <li key={s.src} className="w-[200px] shrink-0 snap-start sm:w-[230px]">
+          // 2 phones per view on mobiles, 3 on tablets, 4 on laptops, 5 on wide screens
+          <li
+            key={s.src}
+            className="w-[calc((100%-1rem)/2)] shrink-0 snap-start sm:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-4.5rem)/4)] xl:w-[calc((100%-6rem)/5)]"
+          >
             <figure>
-              <PhoneFrame src={s.src} alt={s.caption} sizes="230px" />
+              <PhoneFrame src={s.src} alt={s.caption} className="shadow-none!" sizes="(min-width: 1280px) 230px, (min-width: 1024px) 270px, (min-width: 640px) 30vw, 45vw" />
               <figcaption className="mt-4 text-center text-sm font-medium text-muted">{s.caption}</figcaption>
             </figure>
           </li>
         ))}
       </ul>
-      <div className="container-x mt-4 flex justify-end gap-2">
+      <div className="mt-4 flex justify-center gap-2">
         <button
           type="button"
           onClick={() => scroll(-1)}
