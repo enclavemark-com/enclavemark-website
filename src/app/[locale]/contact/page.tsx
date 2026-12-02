@@ -5,7 +5,7 @@ import { site, whatsappLink } from "@/lib/site";
 import { IconWell, PageHero } from "@/components/ui";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { WhatsAppLink } from "@/components/layout/WhatsAppButton";
-import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
+import { LinkedInIcon, WhatsAppIcon } from "@/components/icons";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/contact">): Promise<Metadata> {
   const { locale, t } = await getT(params);
@@ -80,13 +80,13 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                 </li>
               ) : null}
               <li>
-                <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className={channel}>
-                  <span className="inline-flex size-10 items-center justify-center rounded-full bg-violet-deep text-violet">
-                    <InstagramIcon className="size-5" />
+                <a href={site.linkedinUrl} target="_blank" rel="noopener noreferrer" className={channel}>
+                  <span className="inline-flex size-10 items-center justify-center rounded-full bg-brand-deep text-brand">
+                    <LinkedInIcon className="size-5" />
                   </span>
                   <span>
-                    <span className="block text-sm text-muted">{c.instagram}</span>
-                    <span className="font-semibold">{site.instagramHandle}</span>
+                    <span className="block text-sm text-muted">{c.linkedin}</span>
+                    <span className="font-semibold">Enclavemark</span>
                   </span>
                 </a>
               </li>

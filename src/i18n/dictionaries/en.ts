@@ -456,7 +456,7 @@ const en = {
     channelsTitle: "Other ways to reach us",
     email: "Email",
     whatsapp: "WhatsApp",
-    instagram: "Instagram",
+    linkedin: "LinkedIn",
     phone: "Phone",
     responseTime: "We usually reply within one working day.",
     nextTitle: "What happens next",

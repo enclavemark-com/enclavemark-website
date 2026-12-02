@@ -440,7 +440,7 @@ const assamese: Dictionary = {
     channelsTitle: "আমাৰ সৈতে যোগাযোগৰ আন উপায়",
     email: "ইমেইল",
     whatsapp: "WhatsApp",
-    instagram: "Instagram",
+    linkedin: "LinkedIn",
     phone: "ফোন",
     responseTime: "আমি সাধাৰণতে এটা কৰ্মদিৱসৰ ভিতৰত উত্তৰ দিওঁ।",
     nextTitle: "ইয়াৰ পিছত কি হ’ব",
