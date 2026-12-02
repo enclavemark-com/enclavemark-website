@@ -3,7 +3,7 @@ import { Mail, MapPin, Phone, Sparkles } from "lucide-react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import type { Locale } from "@/i18n/config";
 import { site } from "@/lib/site";
-import { InstagramIcon } from "@/components/icons";
+import { LinkedInIcon } from "@/components/icons";
 import { Logo } from "./Header";
 import { CurrentYear } from "./CurrentYear";
 
@@ -109,13 +109,13 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
               ) : null}
               <li>
                 <a
-                  href={site.instagramUrl}
+                  href={site.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 hover:text-fg"
                 >
-                  <InstagramIcon className="size-4 text-brand" />
-                  {site.instagramHandle}
+                  <LinkedInIcon className="size-4 text-brand" />
+                  {site.linkedinLabel}
                 </a>
               </li>
             </ul>

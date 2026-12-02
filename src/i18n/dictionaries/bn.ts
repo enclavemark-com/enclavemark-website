@@ -440,7 +440,7 @@ const bn: Dictionary = {
     channelsTitle: "আমাদের কাছে পৌঁছানোর অন্য উপায়",
     email: "ইমেল",
     whatsapp: "WhatsApp",
-    instagram: "Instagram",
+    linkedin: "LinkedIn",
     phone: "ফোন",
     responseTime: "আমরা সাধারণত এক কর্মদিবসের মধ্যে উত্তর দিই।",
     nextTitle: "এরপর কী হবে",

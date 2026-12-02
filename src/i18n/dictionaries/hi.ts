@@ -440,7 +440,7 @@ const hi: Dictionary = {
     channelsTitle: "हम तक पहुँचने के और तरीके",
     email: "ईमेल",
     whatsapp: "WhatsApp",
-    instagram: "Instagram",
+    linkedin: "LinkedIn",
     phone: "फ़ोन",
     responseTime: "हम आमतौर पर एक कार्य-दिवस में जवाब देते हैं।",
     nextTitle: "आगे क्या होगा",

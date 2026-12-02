@@ -5,7 +5,7 @@ import { getT, pageMetadata } from "@/i18n";
 import { site } from "@/lib/site";
 import { team } from "@/content/team";
 import { ButtonLink, IconWell, PageHero, type Tone } from "@/components/ui";
-import { InstagramIcon } from "@/components/icons";
+import { LinkedInIcon } from "@/components/icons";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">): Promise<Metadata> {
   const { locale, t } = await getT(params);
@@ -99,9 +99,9 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
                 <Mail className="size-4 text-brand" aria-hidden="true" />
                 {site.email}
               </a>
-              <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-fg hover:text-brand">
-                <InstagramIcon className="size-4 text-brand" />
-                {site.instagramHandle}
+              <a href={site.linkedinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-fg hover:text-brand">
+                <LinkedInIcon className="size-4 text-brand" />
+                {site.linkedinLabel}
               </a>
             </div>
           </div>
