@@ -26,6 +26,9 @@ export const site = {
   /** WhatsApp number in international format, digits only, e.g. "919876543210" (env). */
   whatsappNumber: env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER).replace(/\D/g, ""),
 
+  instagramUrl: "https://www.instagram.com/enclavemarkindia",
+  instagramHandle: "@enclavemarkindia",
+
   // Short company link (LinkedIn redirects the company number to the page). Swap in the
   // readable /company/<name> address if the page has one.
   linkedinUrl: "https://www.linkedin.com/company/144195947",

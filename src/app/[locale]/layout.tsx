@@ -68,7 +68,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     slogan: site.tagline,
     description: t.meta.siteDescription,
     email: site.email,
-    sameAs: [site.linkedinUrl],
+    sameAs: [site.linkedinUrl, site.instagramUrl],
     areaServed: "IN",
     contactPoint: {
       "@type": "ContactPoint",

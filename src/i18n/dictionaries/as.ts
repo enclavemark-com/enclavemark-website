@@ -441,6 +441,7 @@ const assamese: Dictionary = {
     email: "ইমেইল",
     whatsapp: "WhatsApp",
     linkedin: "LinkedIn",
+    instagram: "Instagram",
     phone: "ফোন",
     responseTime: "আমি সাধাৰণতে এটা কৰ্মদিৱসৰ ভিতৰত উত্তৰ দিওঁ।",
     nextTitle: "ইয়াৰ পিছত কি হ’ব",
