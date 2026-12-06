@@ -12,7 +12,7 @@ export const site = {
   name: "Enclavemark",
   /** Brand tagline. Kept in English across all languages as part of the brand mark. */
   tagline: "Managed Residential Excellence",
-  url: env(process.env.NEXT_PUBLIC_SITE_URL, "https://enclavemark.in").replace(/\/$/, ""),
+  url: env(process.env.NEXT_PUBLIC_SITE_URL, "https://www.enclavemark.in").replace(/\/$/, ""),
 
   /** Public contact email shown on the site (env). */
   email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL, "enclavemark@gmail.com"),
