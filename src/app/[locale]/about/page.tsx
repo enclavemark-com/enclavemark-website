@@ -61,21 +61,25 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
       <section className="container-x py-16 sm:py-20">
         <h2 className="text-center text-3xl font-bold sm:text-4xl">{a.teamTitle}</h2>
         {team.length ? (
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          // Flex + fixed widths keep the last row centred (5 people do not fill a 3-column grid)
+          <ul className="mt-10 flex flex-wrap justify-center gap-6">
             {team.map((m) => (
-              <li key={m.name} className="card overflow-hidden">
-                <div className="relative aspect-square bg-surface-2">
-                  {m.photo ? (
-                    <Image src={m.photo} alt={m.name} fill sizes="(min-width: 1024px) 380px, 90vw" className="object-cover" />
-                  ) : (
-                    <span className="absolute inset-0 flex items-center justify-center font-display text-6xl font-bold text-brand">
-                      {m.name.charAt(0)}
-                    </span>
-                  )}
+              <li
+                key={m.name}
+                className="card group w-full max-w-sm overflow-hidden sm:w-[calc((100%-1.5rem)/2)] sm:max-w-none lg:w-[calc((100%-3rem)/3)]"
+              >
+                <div className="relative aspect-[4/5] overflow-hidden bg-surface-2">
+                  <Image
+                    src={m.photo}
+                    alt={`${m.name}, ${a.roles[m.role]}`}
+                    fill
+                    sizes="(min-width: 1280px) 390px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 90vw"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-bold">{m.name}</h3>
-                  <p className="text-sm font-semibold text-brand">{m.role}</p>
+                  <p className="mt-0.5 text-sm font-semibold text-brand">{a.roles[m.role]}</p>
                   {m.bio ? <p className="mt-3 text-muted">{m.bio}</p> : null}
                 </div>
               </li>

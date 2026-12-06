@@ -489,6 +489,13 @@ const en = {
     ],
     teamTitle: "Our team",
     teamPending: "Founding team profiles will be added here soon.",
+    roles: {
+      ceo: "Chief Executive Officer",
+      cso: "Chief Strategy Officer",
+      cto: "Chief Technology Officer",
+      sales: "Director of Sales",
+      associate: "Founding Associate",
+    },
     contactTitle: "Talk to us",
     contactText: "Questions, partnerships or press? We would love to hear from you.",
   },
