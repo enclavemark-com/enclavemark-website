@@ -14,6 +14,13 @@ export function isLocale(value: string | undefined | null): value is Locale {
   return !!value && (locales as readonly string[]).includes(value);
 }
 
+export function languageAlternates(path: string, origin = ""): Record<string, string> {
+  return Object.fromEntries([
+    ...locales.map((locale) => [localeMeta[locale].htmlLang, `${origin}/${locale}${path}`]),
+    ["x-default", `${origin}/${defaultLocale}${path}`],
+  ]);
+}
+
 /** Every public page path (without locale prefix). Used for the sitemap and hreflang links. */
 export const routes = [
   "",
