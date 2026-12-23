@@ -442,6 +442,7 @@ const bn: Dictionary = {
     whatsapp: "WhatsApp",
     linkedin: "LinkedIn",
     instagram: "Instagram",
+    facebook: "Facebook",
     phone: "ফোন",
     responseTime: "আমরা সাধারণত এক কর্মদিবসের মধ্যে উত্তর দিই।",
     nextTitle: "এরপর কী হবে",

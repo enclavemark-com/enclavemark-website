@@ -34,6 +34,9 @@ export const site = {
   linkedinUrl: "https://www.linkedin.com/company/144195947",
   linkedinLabel: "Enclavemark on LinkedIn",
 
+  facebookUrl: "https://www.facebook.com/people/Enclavemark/61597466856091/",
+  facebookLabel: "Enclavemark on Facebook",
+
   /** Store listings (env). A badge is hidden until its URL is set, as required by the brief. */
   playStoreUrl: env(process.env.NEXT_PUBLIC_PLAY_STORE_URL),
   appStoreUrl: env(process.env.NEXT_PUBLIC_APP_STORE_URL),

@@ -22,8 +22,6 @@ const PEOPLE = [
   ["Harsh Raj CSO.jpeg", "harsh-raj", { left: 0, top: 40, width: 864, height: 1080 }],
   // Cropped in from the right so the open sea is gone and he fills the frame
   ["Jishnu Khargarhia CTO.jpeg", "jishnu-khargarhia", { left: 0, top: 470, width: 600, height: 750 }],
-  // Cropped from the right edge to leave out the other person's sleeve
-  ["Varnayu Attree.jpeg", "varnayu-attree", { left: 200, top: 70, width: 700, height: 875 }],
   ["Shiven Kumar FOUNDING ASSOCIATE.jpeg", "shiven-kumar", { left: 0, top: 60, width: 691, height: 864 }],
 ];
 
