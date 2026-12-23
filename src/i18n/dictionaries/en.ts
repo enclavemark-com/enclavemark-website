@@ -458,6 +458,7 @@ const en = {
     whatsapp: "WhatsApp",
     linkedin: "LinkedIn",
     instagram: "Instagram",
+    facebook: "Facebook",
     phone: "Phone",
     responseTime: "We usually reply within one working day.",
     nextTitle: "What happens next",

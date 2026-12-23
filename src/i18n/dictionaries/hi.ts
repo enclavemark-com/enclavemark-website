@@ -442,6 +442,7 @@ const hi: Dictionary = {
     whatsapp: "WhatsApp",
     linkedin: "LinkedIn",
     instagram: "Instagram",
+    facebook: "Facebook",
     phone: "फ़ोन",
     responseTime: "हम आमतौर पर एक कार्य-दिवस में जवाब देते हैं।",
     nextTitle: "आगे क्या होगा",
