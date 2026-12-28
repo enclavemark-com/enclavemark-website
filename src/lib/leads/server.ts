@@ -106,11 +106,13 @@ const LABELS: Record<LeadType, string> = {
   advertiser: "Advertiser enquiry",
 };
 
-async function sendEmail(message: { to: string; subject: string; html: string; replyTo?: string }): Promise<boolean> {
+async function sendEmail(message: { to: string[]; subject: string; html: string; replyTo?: string }): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   if (!key) {
     if (process.env.NODE_ENV !== "production") {
-      console.info(`[leads] email not sent (RESEND_API_KEY missing): "${message.subject}" -> ${message.to}`);
+      console.info(`[leads] email not sent (RESEND_API_KEY missing): "${message.subject}" -> ${message.to.join(", ")}`);
+    } else {
+      console.error("[leads] RESEND_API_KEY is missing: no lead emails are being sent");
     }
     return false;
   }
@@ -119,7 +121,7 @@ async function sendEmail(message: { to: string; subject: string; html: string; r
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: process.env.LEADS_FROM_EMAIL || "Enclavemark <onboarding@resend.dev>",
-      to: [message.to],
+      to: message.to,
       subject: message.subject,
       html: message.html,
       ...(message.replyTo ? { reply_to: message.replyTo } : {}),
@@ -132,7 +134,13 @@ async function sendEmail(message: { to: string; subject: string; html: string; r
 const esc = (v: unknown) =>
   String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-/** Instant alert to the team inbox (enclavemark@gmail.com by default). */
+/** LEADS_NOTIFY_EMAIL is one address or a comma-separated list. Falls back to the team inbox when empty. */
+function teamEmails(): string[] {
+  const list = (process.env.LEADS_NOTIFY_EMAIL ?? "").split(",").map((e) => e.trim()).filter(Boolean);
+  return list.length ? list : ["enclavemark@gmail.com"];
+}
+
+/** Instant alert to everyone in LEADS_NOTIFY_EMAIL. */
 export async function notifyTeam(lead: Lead): Promise<boolean> {
   const f = lead.fields;
   const who = String(f.societyName || f.businessName || f.brand || f.name || f.contactPerson || "");
@@ -156,7 +164,7 @@ export async function notifyTeam(lead: Lead): Promise<boolean> {
     .join("");
   const html = `<div style="font-family:Arial,sans-serif;font-size:14px"><h2 style="margin:0 0 12px">${esc(LABELS[lead.type])}</h2><table style="border-collapse:collapse">${rows}</table><p style="margin-top:16px"><a href="${site.url}/portal">Open the leads portal</a></p></div>`;
   return sendEmail({
-    to: process.env.LEADS_NOTIFY_EMAIL || "enclavemark@gmail.com",
+    to: teamEmails(),
     subject,
     html,
     replyTo: typeof f.email === "string" ? f.email : undefined,
@@ -188,5 +196,5 @@ export async function sendThankYou(lead: Lead): Promise<boolean> {
 <p>Warm regards,<br/>Team Enclavemark<br/><span style="color:#5b6b7f">${esc(site.tagline)} · ${esc(site.url.replace(/^https?:\/\//, ""))}</span></p>
 </div>`;
 
-  return sendEmail({ to: email, subject: "Thank you for contacting Enclavemark", html, replyTo: site.email });
+  return sendEmail({ to: [email], subject: "Thank you for contacting Enclavemark", html, replyTo: site.email });
 }

@@ -22,7 +22,7 @@ Copy `.env.example` to `.env.local` to configure contact details, store links, a
 | Features, Who It's For, How It Works, Pricing & Free Pilot, Book a Demo / Contact, About, Services, Partner With Us, Advertise With Us, Download App, Support | `src/app/[locale]/*/page.tsx` |
 | Legal: Privacy, Terms, Refund & Cancellation, Data Deletion, Partner Terms, Advertising Policy | `src/content/legal.ts` |
 | Lead forms: demo, quote, contact, partner, advertiser (validation, success message) | `src/components/forms/*`, `src/lib/leads/spec.ts` |
-| Lead storage in Postgres + instant email to enclavemark@gmail.com + thank-you reply | `src/app/api/leads/route.ts`, `src/lib/leads/server.ts`, `src/lib/db.ts` |
+| Lead storage in Postgres + instant email to everyone in `LEADS_NOTIFY_EMAIL` + thank-you reply | `src/app/api/leads/route.ts`, `src/lib/leads/server.ts`, `src/lib/db.ts` |
 | **Leads portal** at `/portal`: password-protected list of every request with status, notes, search, call / WhatsApp shortcuts and Excel export | `src/app/portal/`, `src/components/portal/`, `src/app/api/portal/`, `src/lib/portal/` |
 | Spam protection: honeypot, timing check, rate limit (5 per 10 min per IP), optional Cloudflare Turnstile | same |
 | WhatsApp click-to-chat on every page | `src/components/layout/WhatsAppButton.tsx` |
@@ -49,7 +49,7 @@ Copy `.env.example` to `.env.local` to configure contact details, store links, a
 3. **Official logo** (the current mark is a placeholder in `src/components/icons.tsx` and `src/app/icon.svg`).
 4. **WhatsApp number, phone, legal name and address**: env vars in `.env.example`.
 5. **Play Store / App Store URLs**: badges and the QR redirect switch on automatically.
-6. **Leads portal**: connect a Postgres database in Vercel → Storage and set `PORTAL_PASSWORD` (see "Leads portal" below). For emails, a Resend API key with a verified `enclavemark.in` sender (SPF/DKIM/DMARC).
+6. **Leads portal**: connect a Postgres database in Vercel → Storage and set `PORTAL_PASSWORD` (see "Leads portal" below). For emails, a Resend API key with a verified `enclavemark.in` sender (SPF/DKIM/DMARC), and the team's addresses in `LEADS_NOTIFY_EMAIL`, separated by commas.
 7. **GA4 and Meta Pixel IDs**.
 8. **Screenshots with demo data**: the current ones show team test accounts. Also add a guard-app screen (Who It's For → Guards uses the parking screen for now).
 9. **Team photos and bios**, and real audience numbers for the media kit when available.
