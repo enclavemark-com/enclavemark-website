@@ -39,7 +39,7 @@ Copy `.env.example` to `.env.local` to configure contact details, store links, a
 - **Business details, emails, phone, store links**: `src/lib/site.ts` (mostly via env vars).
 - **Team profiles**: `src/content/team.ts` (photos in `public/team/`).
 - **Legal pages**: `src/content/legal.ts` (English only, by design).
-- **App screenshots**: put new phone captures in the folder above `website/`, update `scripts/prepare-screens.mjs`, then run `node scripts/prepare-screens.mjs ..`. It crops the status bar, masks personal data and writes WebP.
+- **App screenshots**: save 1080x2400 captures of a demo society as `home.png`, `visitors.png` and so on (names are in `scripts/prepare-screens.mjs`), then run `node scripts/prepare-screens.mjs <folder>`. It crops the status bar and writes WebP. It does not hide personal data.
 - **Open Graph image / media kit PDF**: edit `scripts/og-image.html` / `scripts/media-kit.html`, then `node scripts/render-assets.mjs` (needs Chrome or Edge).
 
 ## Before launch: still needed from the team
@@ -51,7 +51,7 @@ Copy `.env.example` to `.env.local` to configure contact details, store links, a
 5. **App Store URL**: its badge and the QR redirect switch on automatically. The Play Store link is already set in `src/lib/site.ts`.
 6. **Leads portal**: connect a Postgres database in Vercel → Storage and set `PORTAL_PASSWORD` (see "Leads portal" below). For emails, a Resend API key with a verified `enclavemark.in` sender (SPF/DKIM/DMARC).
 7. **GA4 and Meta Pixel IDs**.
-8. **Screenshots with demo data**: the current ones show team test accounts. Also add a guard-app screen (Who It's For → Guards uses the parking screen for now).
+8. **Guard-app screenshot**: Who It's For → Guards uses the parking screen for now.
 9. **Team photos and bios**, and real audience numbers for the media kit when available.
 
 ## Hosting notes
