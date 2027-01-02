@@ -6,7 +6,7 @@ import { WhatsAppIcon } from "@/components/icons";
 
 /**
  * Floating click-to-chat button shown on every page. Opens WhatsApp with a pre-filled
- * message. If no WhatsApp number is configured yet it falls back to the contact page.
+ * message. The layout leaves it out until a WhatsApp number is configured.
  */
 export function WhatsAppButton({ href, label }: { href: string; label: string }) {
   const pathname = usePathname();

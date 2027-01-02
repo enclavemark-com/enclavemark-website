@@ -37,8 +37,11 @@ export const site = {
   facebookUrl: "https://www.facebook.com/people/Enclavemark/61597466856091/",
   facebookLabel: "Enclavemark on Facebook",
 
-  /** Store listings (env). A badge is hidden until its URL is set, as required by the brief. */
-  playStoreUrl: env(process.env.NEXT_PUBLIC_PLAY_STORE_URL),
+  /** Store listings (env). The App Store badge is hidden until its URL is set; Google Play defaults to the live listing. */
+  playStoreUrl: env(
+    process.env.NEXT_PUBLIC_PLAY_STORE_URL,
+    "https://play.google.com/store/apps/details?id=com.enclavemark.app",
+  ),
   appStoreUrl: env(process.env.NEXT_PUBLIC_APP_STORE_URL),
 
   /**

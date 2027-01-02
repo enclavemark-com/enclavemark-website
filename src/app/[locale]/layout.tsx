@@ -57,6 +57,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale, t } = await getT(params);
   const p = (path: string) => `/${locale}${path}`;
+  const whatsapp = whatsappLink(t.common.whatsappMessage);
 
   const organization = {
     "@context": "https://schema.org",
@@ -75,7 +76,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       contactType: "customer support",
       email: site.supportEmail,
       ...(site.phone ? { telephone: site.phone } : {}),
-      availableLanguage: ["English", "Hindi", "Assamese", "Bengali"],
+      availableLanguage: ["English", "Hindi", "Assamese", "Bengali", "Gujarati"],
     },
     ...(site.address ? { address: { "@type": "PostalAddress", streetAddress: site.address, addressCountry: "IN" } } : {}),
   };
@@ -101,7 +102,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <Header locale={locale} t={t} />
         <main id="main">{children}</main>
         <Footer locale={locale} t={t} />
-        <WhatsAppButton href={whatsappLink(t.common.whatsappMessage) ?? p("/contact")} label={t.common.chatOnWhatsApp} />
+        {whatsapp ? <WhatsAppButton href={whatsapp} label={t.common.chatOnWhatsApp} /> : null}
         <CookieConsent
           text={t.cookie.text}
           accept={t.cookie.accept}

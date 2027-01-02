@@ -18,6 +18,13 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      // Address used in the Play Store listing. The proxy then adds the visitor's language.
+      { source: "/privacy", destination: "/privacy-policy", permanent: true },
+      { source: "/:locale(en|hi|as|bn)/privacy", destination: "/:locale/privacy-policy", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

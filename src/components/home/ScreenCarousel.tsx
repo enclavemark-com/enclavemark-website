@@ -10,7 +10,7 @@ export function ScreenCarousel({
   labels,
 }: {
   screens: { src: string; caption: string }[];
-  labels: { prev: string; next: string };
+  labels: { group: string; prev: string; next: string };
 }) {
   const track = useRef<HTMLUListElement>(null);
 
@@ -27,6 +27,9 @@ export function ScreenCarousel({
     <div className="container-x">
       <ul
         ref={track}
+        // Focusable, so the arrow keys scroll it
+        tabIndex={0}
+        aria-label={labels.group}
         className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 sm:gap-6"
       >
         {screens.map((s) => (

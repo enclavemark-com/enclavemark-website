@@ -25,7 +25,7 @@ Copy `.env.example` to `.env.local` to configure contact details, store links, a
 | Lead storage in Postgres + instant email to enclavemark@gmail.com + thank-you reply | `src/app/api/leads/route.ts`, `src/lib/leads/server.ts`, `src/lib/db.ts` |
 | **Leads portal** at `/portal`: password-protected list of every request with status, notes, search, call / WhatsApp shortcuts and Excel export | `src/app/portal/`, `src/components/portal/`, `src/app/api/portal/`, `src/lib/portal/` |
 | Spam protection: honeypot, timing check, rate limit (5 per 10 min per IP), optional Cloudflare Turnstile | same |
-| WhatsApp click-to-chat on every page | `src/components/layout/WhatsAppButton.tsx` |
+| WhatsApp click-to-chat on every page (hidden until a number is set) | `src/components/layout/WhatsAppButton.tsx` |
 | Store badges (hidden until the listing URL is set), QR code, smart `/get-app` link | `src/components/StoreBadges.tsx`, `src/app/get-app/route.ts` |
 | Language switch (EN / HI / AS / BN), remembered by cookie | `src/i18n/*`, `src/proxy.ts` |
 | GA4 + Meta Pixel after cookie consent; events per form type, WhatsApp clicks and store badge clicks | `src/lib/analytics.ts`, `src/components/layout/Analytics.tsx` |
@@ -48,7 +48,7 @@ Copy `.env.example` to `.env.local` to configure contact details, store links, a
 2. **Legal review** of `src/content/legal.ts`. Confirm the refund windows, retention periods and fees it states.
 3. **Official logo** (the current mark is a placeholder in `src/components/icons.tsx` and `src/app/icon.svg`).
 4. **WhatsApp number, phone, legal name and address**: env vars in `.env.example`.
-5. **Play Store / App Store URLs**: badges and the QR redirect switch on automatically.
+5. **App Store URL**: its badge and the QR redirect switch on automatically. The Play Store link is already set in `src/lib/site.ts`.
 6. **Leads portal**: connect a Postgres database in Vercel → Storage and set `PORTAL_PASSWORD` (see "Leads portal" below). For emails, a Resend API key with a verified `enclavemark.in` sender (SPF/DKIM/DMARC).
 7. **GA4 and Meta Pixel IDs**.
 8. **Screenshots with demo data**: the current ones show team test accounts. Also add a guard-app screen (Who It's For → Guards uses the parking screen for now).
