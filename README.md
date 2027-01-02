@@ -1,6 +1,6 @@
 # Enclavemark website
 
-Public website for Enclavemark (enclavemark.in), built from the *Website Requirements Brief v1.1*. It covers every **Must** item in the brief, in English, Hindi, Assamese and Bengali.
+Public website for Enclavemark (enclavemark.in), built from the *Website Requirements Brief v1.1*. It covers every **Must** item in the brief, in English, Hindi, Assamese, Bengali and Gujarati.
 
 Built with Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS 4 and TypeScript. The dark theme and colours follow the mobile app.
 
@@ -44,7 +44,7 @@ Copy `.env.example` to `.env.local` to configure contact details, store links, a
 
 ## Before launch: still needed from the team
 
-1. **Native-speaker review** of Hindi, Assamese and Bengali (`src/i18n/dictionaries`). These are first drafts, as the brief requires review.
+1. **Native-speaker review** of Hindi, Assamese, Bengali and Gujarati (`src/i18n/dictionaries`). These are first drafts, as the brief requires review.
 2. **Legal review** of `src/content/legal.ts`. Confirm the refund windows, retention periods and fees it states.
 3. **Official logo** (the current mark is a placeholder in `src/components/icons.tsx` and `src/app/icon.svg`).
 4. **WhatsApp number, phone, legal name and address**: env vars in `.env.example`.

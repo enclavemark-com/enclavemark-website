@@ -5,10 +5,11 @@ import en, { type Dictionary } from "./dictionaries/en";
 import hi from "./dictionaries/hi";
 import assamese from "./dictionaries/as";
 import bn from "./dictionaries/bn";
+import gu from "./dictionaries/gu";
 import { isLocale, languageAlternates, localeMeta, type Locale } from "./config";
 import { site } from "@/lib/site";
 
-const dictionaries: Record<Locale, Dictionary> = { en, hi, as: assamese, bn };
+const dictionaries: Record<Locale, Dictionary> = { en, hi, as: assamese, bn, gu };
 
 /** Resolve the locale from route params and return the dictionary. 404s on unknown locales. */
 export async function getT(params: Promise<{ locale: string }>) {

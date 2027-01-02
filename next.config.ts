@@ -22,7 +22,7 @@ const nextConfig: NextConfig = {
     return [
       // Address used in the Play Store listing. The proxy then adds the visitor's language.
       { source: "/privacy", destination: "/privacy-policy", permanent: true },
-      { source: "/:locale(en|hi|as|bn)/privacy", destination: "/:locale/privacy-policy", permanent: true },
+      { source: "/:locale(en|hi|as|bn|gu)/privacy", destination: "/:locale/privacy-policy", permanent: true },
     ];
   },
   async headers() {

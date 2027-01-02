@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_Bengali, Noto_Sans_Devanagari, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Noto_Sans_Bengali, Noto_Sans_Devanagari, Noto_Sans_Gujarati, Plus_Jakarta_Sans } from "next/font/google";
 import "../globals.css";
 import { getT } from "@/i18n";
 import { localeMeta, locales } from "@/i18n/config";
@@ -18,7 +18,7 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   display: "swap",
 });
-// Script fonts are not preloaded: browsers only fetch them when Hindi/Assamese/Bengali text is on the page.
+// Script fonts are not preloaded: browsers only fetch them when Hindi/Assamese/Bengali/Gujarati text is on the page.
 const devanagari = Noto_Sans_Devanagari({
   subsets: ["devanagari"],
   weight: ["400", "500", "600", "700"],
@@ -31,6 +31,13 @@ const bengali = Noto_Sans_Bengali({
   subsets: ["bengali"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-beng",
+  display: "swap",
+  preload: false,
+});
+const gujarati = Noto_Sans_Gujarati({
+  subsets: ["gujarati"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-gujr",
   display: "swap",
   preload: false,
 });
@@ -84,7 +91,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html
       lang={localeMeta[locale].htmlLang}
-      className={`${inter.variable} ${jakarta.variable} ${devanagari.variable} ${bengali.variable}`}
+      className={`${inter.variable} ${jakarta.variable} ${devanagari.variable} ${bengali.variable} ${gujarati.variable}`}
       // The theme script sets data-theme before React loads
       suppressHydrationWarning
     >

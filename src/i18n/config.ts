@@ -1,4 +1,4 @@
-export const locales = ["en", "hi", "as", "bn"] as const;
+export const locales = ["en", "hi", "as", "bn", "gu"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 export const LOCALE_COOKIE = "NEXT_LOCALE";
@@ -8,6 +8,7 @@ export const localeMeta: Record<Locale, { label: string; english: string; htmlLa
   hi: { label: "हिन्दी", english: "Hindi", htmlLang: "hi-IN", og: "hi_IN" },
   as: { label: "অসমীয়া", english: "Assamese", htmlLang: "as-IN", og: "as_IN" },
   bn: { label: "বাংলা", english: "Bengali", htmlLang: "bn-IN", og: "bn_IN" },
+  gu: { label: "ગુજરાતી", english: "Gujarati", htmlLang: "gu-IN", og: "gu_IN" },
 };
 
 export function isLocale(value: string | undefined | null): value is Locale {
