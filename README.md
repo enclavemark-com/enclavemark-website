@@ -27,7 +27,7 @@ Copy `.env.example` to `.env.local` to configure contact details, store links, a
 | Spam protection: honeypot, timing check, rate limit (5 per 10 min per IP), optional Cloudflare Turnstile | same |
 | WhatsApp click-to-chat on every page (hidden until a number is set) | `src/components/layout/WhatsAppButton.tsx` |
 | Store badges (hidden until the listing URL is set), QR code, smart `/get-app` link | `src/components/StoreBadges.tsx`, `src/app/get-app/route.ts` |
-| Language switch (EN / HI / AS / BN), remembered by cookie | `src/i18n/*`, `src/proxy.ts` |
+| Language switch (EN / HI / AS / BN / GU), remembered by cookie | `src/i18n/*`, `src/proxy.ts` |
 | GA4 + Meta Pixel after cookie consent; events per form type, WhatsApp clicks and store badge clicks | `src/lib/analytics.ts`, `src/components/layout/Analytics.tsx` |
 | SEO: titles, descriptions, canonical + hreflang, Open Graph image, sitemap.xml, robots.txt, Organization schema | `src/i18n/index.ts`, `src/app/sitemap.ts`, `src/app/robots.ts` |
 | Advertiser media kit (PDF) | `public/media-kit/`, source `scripts/media-kit.html` |
