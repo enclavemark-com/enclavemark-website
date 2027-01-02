@@ -37,18 +37,19 @@ export function CookieConsent({
     <div
       role="region"
       aria-label="Cookie notice"
-      className="fixed bottom-4 left-4 right-24 z-40 rounded-2xl border border-line bg-surface/95 p-4 shadow-2xl shadow-shadow backdrop-blur sm:right-auto sm:max-w-md sm:p-5"
+      // Kept short on phones, so it stays clear of the main buttons on the home page
+      className="fixed inset-x-2 bottom-2 z-50 rounded-2xl border border-line bg-surface/95 p-3 shadow-2xl shadow-shadow backdrop-blur sm:inset-x-auto sm:bottom-4 sm:left-4 sm:max-w-md sm:p-4"
     >
       <div className="flex gap-3">
         <Cookie className="mt-0.5 hidden size-5 shrink-0 text-brand sm:block" aria-hidden="true" />
-        <p className="text-sm text-muted">
+        <p className="text-xs text-muted sm:text-sm">
           {text}{" "}
           <Link href={policyHref} className="text-brand underline underline-offset-2">
             {policy}
           </Link>
         </p>
       </div>
-      <div className="mt-3 flex flex-wrap gap-2 sm:pl-8">
+      <div className="mt-2 flex gap-2 sm:mt-3 sm:pl-8">
         <button type="button" onClick={() => choose("granted")} className="btn btn-primary btn-sm">
           {accept}
         </button>

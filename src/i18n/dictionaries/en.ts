@@ -54,7 +54,7 @@ const en = {
     },
     support: {
       title: "Support",
-      description: "Get help with the Enclavemark app. Email, WhatsApp and response times.",
+      description: "Get help with the Enclavemark app. Email support and response times.",
     },
   },
 
@@ -120,7 +120,7 @@ const en = {
   },
 
   cookie: {
-    text: "We use cookies to understand how visitors use this website, so we can improve it. You can accept or decline.",
+    text: "We use cookies to understand how visitors use this website.",
     accept: "Accept",
     decline: "Decline",
     policy: "Privacy Policy",
@@ -235,7 +235,7 @@ const en = {
         "Reach any flat through the app intercom.",
         "Get an alert instantly when a resident presses SOS.",
         "Mark attendance with a quick biometric check-in.",
-        "Use the app in Hindi, Assamese or Bengali too.",
+        "Use the app in Hindi, Assamese, Bengali or Gujarati too.",
       ],
     },
   ],
@@ -271,7 +271,7 @@ const en = {
       title: "Running your society, made easy.",
       subtitle:
         "Gate, payments, maintenance and resident requests in one simple app, with a personal society manager to help your committee.",
-      points: ["Free pilot month", "Personal society manager", "4 languages"],
+      points: ["Free pilot month", "Personal society manager", "5 languages"],
       floatGuest: "Guest approved",
       floatPaid: "Maintenance paid",
       floatResolved: "Complaint resolved",
@@ -353,7 +353,7 @@ const en = {
         },
         {
           q: "Our residents are not tech-savvy. Will they manage?",
-          a: "Yes. The app is simple, works in English, Hindi, Assamese and Bengali, and our ground team trains residents and guards in person.",
+          a: "Yes. The app is simple, works in English, Hindi, Assamese, Bengali and Gujarati, and our ground team trains residents and guards in person.",
         },
         {
           q: "How long does setup take?",
@@ -485,7 +485,7 @@ const en = {
     values: [
       { title: "Simple first", text: "If it is hard to use, we redesign it." },
       { title: "Personal support", text: "Every society gets a real person to talk to." },
-      { title: "Your language", text: "English, Hindi, Assamese and Bengali from day one." },
+      { title: "Your language", text: "English, Hindi, Assamese, Bengali and Gujarati from day one." },
       { title: "Honest with data", text: "Resident data is used to run the society, never sold." },
     ],
     teamTitle: "Our team",
@@ -616,7 +616,7 @@ const en = {
     appleTop: "Download on the",
     appleName: "App Store",
     notLive:
-      "The app is rolling out to societies now. Ask your committee, or message us on WhatsApp for the download link.",
+      "The app is rolling out to societies now. Ask your committee, or contact us for the download link.",
     qrTitle: "On a computer?",
     qrText: "Scan this code with your phone camera to get the app.",
     qrAlt: "QR code to download the Enclavemark app",
@@ -625,7 +625,7 @@ const en = {
     start: [
       { title: "Download", text: "Install Enclavemark from your app store." },
       { title: "Sign in", text: "Use the sign-in details your society sent by email or WhatsApp." },
-      { title: "Choose your language", text: "English, Hindi, Assamese or Bengali." },
+      { title: "Choose your language", text: "English, Hindi, Assamese, Bengali or Gujarati." },
     ],
     helpText: "Need help signing in?",
     helpCta: "Contact support",
@@ -713,7 +713,7 @@ const en = {
       resident: "Resident",
       other: "Other",
     },
-    languages: { en: "English", hi: "Hindi", as: "Assamese", bn: "Bengali" },
+    languages: { en: "English", hi: "Hindi", as: "Assamese", bn: "Bengali", gu: "Gujarati" },
     otherCategory: "Other",
     experience: {
       lt1: "Less than 1 year",
@@ -754,7 +754,7 @@ const en = {
       phone: "Please enter a valid 10-digit mobile number.",
       consent: "Please tick this box so we can contact you.",
       invalid: "Please check this value.",
-      generic: "Something went wrong. Please try again, or message us on WhatsApp.",
+      generic: "Something went wrong. Please try again, or email us.",
       rateLimited: "Too many attempts. Please wait a few minutes and try again.",
       verification: "Please complete the verification check.",
     },

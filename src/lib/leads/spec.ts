@@ -13,7 +13,7 @@ export function leadTag(type: LeadType): LeadTag {
 }
 
 export const ROLES = ["president", "secretary", "treasurer", "resident", "other"] as const;
-export const LANGUAGES = ["en", "hi", "as", "bn"] as const;
+export const LANGUAGES = ["en", "hi", "as", "bn", "gu"] as const;
 export const SERVICE_CATEGORIES = [
   "tutors",
   "bakers",

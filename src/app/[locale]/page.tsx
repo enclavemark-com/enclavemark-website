@@ -207,7 +207,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <div className="mt-12">
           <ScreenCarousel
             screens={appScreens.map((s) => ({ src: s.src, caption: t.screenCaptions[s.caption] }))}
-            labels={{ prev: h.screens.prev, next: h.screens.next }}
+            labels={{ group: h.screens.title, prev: h.screens.prev, next: h.screens.next }}
           />
         </div>
       </section>

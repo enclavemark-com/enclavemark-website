@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { SVGProps } from "react";
 
 type P = SVGProps<SVGSVGElement>;
@@ -55,8 +56,7 @@ export function AppleIcon(props: P) {
   );
 }
 
-/** Brand mark, served from public/logo.png. */
+/** Brand mark: a small, compressed copy of public/logo.png. */
 export function LogoMark({ className }: { className?: string }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/logo.png" alt="" width={40} height={40} className={`object-contain ${className ?? ""}`} />;
+  return <Image src="/logo.png" alt="" width={40} height={40} loading="eager" className={`object-contain ${className ?? ""}`} />;
 }

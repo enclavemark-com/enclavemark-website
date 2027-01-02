@@ -37,7 +37,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
         <Skyline className="absolute inset-x-0 bottom-0 h-40 w-full sm:h-56" />
       </div>
 
-      <div className="container-x grid items-center gap-10 pb-24 pt-12 sm:pb-28 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8 lg:pb-16 lg:pt-8">
+      <div className="container-x grid items-center gap-10 pb-24 pt-8 sm:pb-28 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8 lg:pb-16 lg:pt-8">
         <div>
           <div className="hero-enter" style={delay(0)}>
             <Link
@@ -49,7 +49,7 @@ export function Hero({ locale, t }: { locale: Locale; t: Dictionary }) {
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
-          <p className="eyebrow hero-enter mt-7 flex !tracking-[0.14em]" style={delay(80)}>
+          <p className="eyebrow hero-enter mt-5 flex sm:mt-7 !tracking-[0.14em]" style={delay(80)}>
             <span className="h-px w-8 bg-brand" aria-hidden="true" />
             {site.tagline}
           </p>
