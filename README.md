@@ -1,6 +1,6 @@
 # Enclavemark website
 
-Public website for Enclavemark (enclavemark.in), built from the *Website Requirements Brief v1.1*. It covers every **Must** item in the brief, in English, Hindi, Assamese and Bengali.
+Public website for Enclavemark (enclavemark.in), built from the *Website Requirements Brief v1.1*. It covers every **Must** item in the brief, in English, Hindi, Assamese, Bengali and Gujarati.
 
 Built with Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS 4 and TypeScript. The dark theme and colours follow the mobile app.
 
@@ -27,7 +27,7 @@ Copy `.env.example` to `.env.local` to configure contact details, store links, a
 | Spam protection: honeypot, timing check, rate limit (5 per 10 min per IP), optional Cloudflare Turnstile | same |
 | WhatsApp click-to-chat on every page (hidden until a number is set) | `src/components/layout/WhatsAppButton.tsx` |
 | Store badges (hidden until the listing URL is set), QR code, smart `/get-app` link | `src/components/StoreBadges.tsx`, `src/app/get-app/route.ts` |
-| Language switch (EN / HI / AS / BN), remembered by cookie | `src/i18n/*`, `src/proxy.ts` |
+| Language switch (EN / HI / AS / BN / GU), remembered by cookie | `src/i18n/*`, `src/proxy.ts` |
 | GA4 + Meta Pixel after cookie consent; events per form type, WhatsApp clicks and store badge clicks | `src/lib/analytics.ts`, `src/components/layout/Analytics.tsx` |
 | SEO: titles, descriptions, canonical + hreflang, Open Graph image, sitemap.xml, robots.txt, Organization schema | `src/i18n/index.ts`, `src/app/sitemap.ts`, `src/app/robots.ts` |
 | Advertiser media kit (PDF) | `public/media-kit/`, source `scripts/media-kit.html` |
@@ -44,7 +44,7 @@ Copy `.env.example` to `.env.local` to configure contact details, store links, a
 
 ## Before launch: still needed from the team
 
-1. **Native-speaker review** of Hindi, Assamese and Bengali (`src/i18n/dictionaries`). These are first drafts, as the brief requires review.
+1. **Native-speaker review** of Hindi, Assamese, Bengali and Gujarati (`src/i18n/dictionaries`). These are first drafts, as the brief requires review.
 2. **Legal review** of `src/content/legal.ts`. Confirm the refund windows, retention periods and fees it states.
 3. **Official logo** (the current mark is a placeholder in `src/components/icons.tsx` and `src/app/icon.svg`).
 4. **WhatsApp number, phone, legal name and address**: env vars in `.env.example`.
